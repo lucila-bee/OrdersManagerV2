@@ -1,0 +1,14 @@
+.vs/
+bin/
+obj/
+*.pdb
+*.cache
+*.props
+*.dll
+*.nuget.g.props
+*.user
+*.userosscache
+*.suo
+*.log
+*.tmp
+*.temp

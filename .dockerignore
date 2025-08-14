@@ -1,0 +1,65 @@
+# Archivos y directorios a ignorar en el contexto de Docker
+
+# Directorios de compilación
+**/bin/
+**/obj/
+**/out/
+
+# Dependencias de NuGet
+**/packages/
+
+# Archivos temporales de Visual Studio
+**/*.user
+**/*.suo
+**/*.cache
+**/.vs/
+**/.vscode/
+
+# Logs
+**/logs/
+**/*.log
+
+# Base de datos local
+**/*.db
+**/*.sqlite
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Docker
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# Documentación
+README.md
+**/*.md
+
+# Scripts
+**/*.sh
+**/*.bat
+**/*.ps1
+
+# Archivos temporales
+**/tmp/
+**/temp/
+
+# Archivos de respaldo
+**/*.bak
+**/*.backup
+
+# Node modules (si los hay)
+**/node_modules/
+
+# Archivos de prueba
+**/TestResults/
+**/*.trx
+
+# Archivos específicos que causan conflictos
+# NO ignoramos appsettings.json porque cada servicio necesita el suyo

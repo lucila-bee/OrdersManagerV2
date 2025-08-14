@@ -1,0 +1,92 @@
+services:
+  # RabbitMQ
+  rabbitmq:
+    image: rabbitmq:3.12-management
+    container_name: rabbitmq
+    environment:
+      - RABBITMQ_DEFAULT_USER=admin
+      - RABBITMQ_DEFAULT_PASS=admin123
+    ports:
+      - "5672:5672"   # Puerto AMQP
+      - "15672:15672" # Puerto Management UI
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - orders-network
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # Stock Service
+  stock-service:
+    image: ${DOCKER_REGISTRY-}stockservice
+    container_name: stock-service
+    build:
+      context: .
+      dockerfile: StockService/Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__db=Data Source=186.137.180.64;Initial Catalog=OrdersManager;User ID=uwu;Password=manuelita1719;TrustServerCertificate=true
+      - RabbitMQ__Host=rabbitmq
+      - RabbitMQ__Username=admin
+      - RabbitMQ__Password=admin123
+      - RabbitMQ__Port=5672
+    depends_on:
+      - rabbitmq
+    networks:
+      - orders-network
+
+  # Pedido Service
+  pedido-service:
+    image: ${DOCKER_REGISTRY-}pedidoservice
+    container_name: pedido-service
+    build:
+      context: .
+      dockerfile: PedidoService/Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__db=Data Source=186.137.180.64;Initial Catalog=OrdersManager;User ID=uwu;Password=manuelita1719;TrustServerCertificate=true
+      - RabbitMQ__Host=rabbitmq
+      - RabbitMQ__Username=admin
+      - RabbitMQ__Password=admin123
+      - RabbitMQ__Port=5672
+      - ServiceUrls__StockService=http://stock-service:80
+    depends_on:
+      - rabbitmq
+      - stock-service
+    networks:
+      - orders-network
+
+  # Notification Service
+  notification-service:
+    image: ${DOCKER_REGISTRY-}notificationservice
+    container_name: notification-service
+    build:
+      context: .
+      dockerfile: NotificationService/Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - RabbitMQ__Host=rabbitmq
+      - RabbitMQ__Username=admin
+      - RabbitMQ__Password=admin123
+      - RabbitMQ__Port=5672
+    depends_on:
+      - rabbitmq
+    networks:
+      - orders-network
+    volumes:
+      - notification_logs:/app/logs
+
+# Volúmenes persistentes
+volumes:
+  rabbitmq_data:
+    driver: local
+  notification_logs:
+    driver: local
+
+# Red para comunicación entre servicios
+networks:
+  orders-network:
+    driver: bridge
