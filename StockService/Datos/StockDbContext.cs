@@ -47,7 +47,7 @@ namespace StockService.Datos
             {
                 entity.HasKey(e => e.Id);
                 entity.Property(e => e.Precio).HasPrecision(18, 2);
-                entity.Property(e => e.UsuarioModificacion).HasMaxLength(50);
+                entity.Property(e => e.UsuarioModificacionId).IsRequired();
 
                 entity.HasOne(e => e.Producto)
                       .WithMany(p => p.PreciosHistoricos)

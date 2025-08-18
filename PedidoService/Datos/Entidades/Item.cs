@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Newtonsoft.Json;
+using System.ComponentModel.DataAnnotations;
 
 namespace PedidoService.Datos.Entidades
 {
@@ -16,6 +17,7 @@ namespace PedidoService.Datos.Entidades
 
         public decimal Subtotal => Cantidad * PrecioUnitario;
 
+        [JsonIgnore]
         public virtual Pedido Pedido { get; set; } = new();
 
         // Navigation property a la información del producto

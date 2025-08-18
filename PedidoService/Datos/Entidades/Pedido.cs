@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using PedidoService.Datos.Enum;
+using System.ComponentModel.DataAnnotations;
 
 namespace PedidoService.Datos.Entidades
 {
@@ -17,7 +18,7 @@ namespace PedidoService.Datos.Entidades
         
         [Required]
         [MaxLength(20)]
-        public string Estado { get; set; } = "Pendiente"; // "Pendiente", "Confirmado", "Cancelado"
+        public PedidoEstado Estado { get; set; } = PedidoEstado.Pendiente; // "Pendiente", "Confirmado", "Cancelado"
         
         public decimal Total { get; set; } // Se calcula al guardar
         

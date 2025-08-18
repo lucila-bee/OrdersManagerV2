@@ -26,5 +26,7 @@ namespace PedidoService.Datos.Entidades
         public string Color { get; set; } = string.Empty;
 
         public bool Activo { get; set; } = true;
+        public DateTime CreatedAt { get; set; } = DateTime.Now;
+        public DateTime UpdatedAt { get; set; } = DateTime.Now;
     }
 }

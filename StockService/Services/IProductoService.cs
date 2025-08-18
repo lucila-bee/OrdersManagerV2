@@ -6,10 +6,12 @@ namespace StockService.Services
     {
         Task<List<Producto>> ObtenerTodosAsync();
         Task<Producto?> ObtenerPorIdAsync(int id);
-        Task<Producto> CrearAsync(Producto producto, decimal precioInicial);
-        Task<Producto> ActualizarAsync(Producto producto);
+        Task<Producto> CrearAsync(Producto producto, decimal precioInicial, int usuarioModificacionId);
+        Task<Producto> ActualizarAsync(Producto producto, decimal precioNuevo, int usuarioModificacionId); 
         Task<bool> EliminarAsync(int id);
         Task<List<Producto>> BuscarPorCategoriaAsync(string categoria);
         Task<bool> TieneStockDisponibleAsync(int productoId, int cantidad);
+        Task<PrecioHistorico> ObtenerUltimoPrecioPorProductoAsync(int productoId);
+        Task<decimal> ObtenerPrecioPorFecha(int productoId, DateTime fecha);
     }
 }

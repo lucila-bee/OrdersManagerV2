@@ -18,8 +18,7 @@ namespace StockService.Datos.Entidades
         public DateTime? FechaHasta { get; set; } // Null = vigente
         
         [Required]
-        [MaxLength(50)]
-        public string UsuarioModificacion { get; set; }
+        public int UsuarioModificacionId { get; set; }
         
         public DateTime CreatedAt { get; set; } = DateTime.Now;
         

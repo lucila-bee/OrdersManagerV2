@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Newtonsoft.Json;
+using System.ComponentModel.DataAnnotations;
 
 namespace PedidoService.Datos.Entidades
 {
@@ -25,8 +26,10 @@ namespace PedidoService.Datos.Entidades
         
         public DateTime CreatedAt { get; set; } = DateTime.Now;
         public DateTime UpdatedAt { get; set; } = DateTime.Now;
-        
+
+        [JsonIgnore]
         public virtual Usuario Usuario { get; set; }
+        [JsonIgnore]
         public virtual List<Pedido> Pedidos { get; set; } = new(); 
     }
 }

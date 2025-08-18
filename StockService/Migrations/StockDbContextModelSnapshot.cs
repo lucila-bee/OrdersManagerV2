@@ -94,10 +94,8 @@ namespace StockService.Migrations
                     b.Property<int>("ProductoId")
                         .HasColumnType("int");
 
-                    b.Property<string>("UsuarioModificacion")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                    b.Property<int>("UsuarioModificacionId")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
